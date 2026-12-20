@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 1 contribution this week and is on a 1 day streak">
-  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 1 contribution this week and is on a 1 day streak</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 3 contributions this week and is on a 1 day streak">
+  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 3 contributions this week and is on a 1 day streak</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#091746"/>
@@ -222,7 +222,7 @@
   <text class="v moodSleepy" x="656" y="92" style="opacity:0">cozy</text>
 
   <text class="k" x="532" y="120">FED THIS WEEK</text>
-  <text class="v" x="656" y="120">1 contribution</text>
+  <text class="v" x="656" y="120">3 contributions</text>
 
   <text class="k" x="532" y="148">STREAK</text>
   <text class="v" x="656" y="148">1 day</text>
