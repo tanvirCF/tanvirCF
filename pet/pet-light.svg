@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 0 contributions this week and is on a 0 days streak">
-  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 0 contributions this week and is on a 0 days streak</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 1 contribution this week and is on a 1 day streak">
+  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 1 contribution this week and is on a 1 day streak</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#123278"/>
@@ -219,19 +219,19 @@
   <!-- Right stats panel -->
   <text class="k" x="532" y="92">MOOD</text>
   <text class="v moodHappy" x="656" y="92">happy</text>
-  <text class="v moodSleepy" x="656" y="92" style="opacity:0">sleepy</text>
+  <text class="v moodSleepy" x="656" y="92" style="opacity:0">cozy</text>
 
   <text class="k" x="532" y="120">FED THIS WEEK</text>
-  <text class="v" x="656" y="120">0 contributions</text>
+  <text class="v" x="656" y="120">1 contribution</text>
 
   <text class="k" x="532" y="148">STREAK</text>
-  <text class="v" x="656" y="148">0 days</text>
+  <text class="v" x="656" y="148">1 day</text>
 
   <text class="k" x="532" y="176">AGE</text>
-  <text class="v" x="656" y="176">1423 days</text>
+  <text class="v" x="656" y="176">1435 days</text>
 
   <text class="k" x="532" y="204">LOVE</text>
-  <g shape-rendering="crispEdges"><rect x="656.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="656" y="194" width="12" height="12" fill="#0562EF"/><rect x="671.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="671" y="194" width="12" height="12" fill="#0562EF"/><rect x="686.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="686" y="194" width="12" height="12" fill="#0562EF"/><rect x="701.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="701" y="194" width="12" height="12" fill="#0562EF"/><rect x="716.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="716" y="194" width="12" height="12" fill="#0562EF" style="opacity:0;animation:meterPop 12s linear infinite"/><rect x="731.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="746.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="761.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="776.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="791.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/></g>
+  <g shape-rendering="crispEdges"><rect x="656.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="656" y="194" width="12" height="12" fill="#0562EF"/><rect x="671.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="671" y="194" width="12" height="12" fill="#0562EF"/><rect x="686.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="686" y="194" width="12" height="12" fill="#0562EF"/><rect x="701.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="701" y="194" width="12" height="12" fill="#0562EF"/><rect x="716.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="716" y="194" width="12" height="12" fill="#0562EF"/><rect x="731.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="731" y="194" width="12" height="12" fill="#0562EF" style="opacity:0;animation:meterPop 12s linear infinite"/><rect x="746.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="761.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="776.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/><rect x="791.5" y="194.5" width="11" height="11" fill="none" stroke="#9FBFF5"/></g>
 
   <text class="cap" x="532" y="270">it purrs for my commits</text>
   <text class="cap" x="532" y="292">no commits, it naps</text>
