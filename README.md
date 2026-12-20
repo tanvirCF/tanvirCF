@@ -11,7 +11,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tanvirCF/tanvirCF/main/assets/x-dark.svg">
       <img alt="X" src="https://raw.githubusercontent.com/tanvirCF/tanvirCF/main/assets/x-light.svg" width="14" height="14" align="absmiddle">
-    </picture></a>,
-  <a href="mailto:rahmantanvirmuhammad@gmail.com">email</a> or
-  <a href="https://github.com/tanvirCF">github</a>
+    </picture>
+  </a><br>
+  <strong>email:</strong> <a href="mailto:hello.tanvir.ai@gmail.com">hello.tanvir.ai@gmail.com</a>
 </p>
