@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 0 contributions this week and is on a 0 days streak">
+  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 0 contributions this week and is on a 0 days streak</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#091746"/>
+      <stop offset="55%" stop-color="#132D72"/>
+      <stop offset="100%" stop-color="#1E4396"/>
+    </linearGradient>
+    <clipPath id="stageClip">
+      <rect x="28" y="54" width="470" height="250" rx="10"/>
+    </clipPath>
+    <pattern id="pixGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#3558A8" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <style>
+    .lbl{font:700 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;fill:#6D9EF2}
+    .k{font:600 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;fill:#6D9EF2}
+    .v{font:500 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#DBE6F5}
+    .cap{font:400 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#8C9DBA}
+    .bbl{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
+    .zzz{font:700 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#6D9EF2}
+
+    @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+    @keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+    @keyframes tailWag{0%,100%{transform:rotate(0deg)}50%{transform:rotate(10deg)}}
+    @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+    @keyframes catHop{
+      0%,16%{transform:translateY(0)}
+      20%{transform:translateY(-18px)}
+      24%{transform:translateY(0)}
+      26%{transform:translateY(-6px)}
+      29%{transform:translateY(0)}
+      35%{transform:translateY(-4px)}
+      38%{transform:translateY(0)}
+      58%{transform:translateY(-6px)}
+      61%{transform:translateY(0)}
+      82%,92%{transform:translateY(4px)}
+      96%,100%{transform:translateY(0)}
+    }
+    @keyframes commitDrop{
+      0%,12%{opacity:0;transform:translate(185px,-120px)}
+      14%{opacity:1;transform:translate(185px,-110px)}
+      21%{opacity:1;transform:translate(0px,0px)}
+      23%{opacity:0;transform:translate(0px,10px) scale(.5)}
+      100%{opacity:0;transform:translate(0px,10px)}
+    }
+    @keyframes crumbL{
+      0%,21%{opacity:0;transform:translate(0,0)}
+      22%{opacity:1;transform:translate(0,0)}
+      27%{opacity:0;transform:translate(-26px,-18px)}
+      100%{opacity:0}
+    }
+    @keyframes crumbR{
+      0%,21%{opacity:0;transform:translate(0,0)}
+      22%{opacity:1;transform:translate(0,0)}
+      27%{opacity:0;transform:translate(24px,-22px)}
+      100%{opacity:0}
+    }
+    @keyframes heartPop{
+      0%,23%{opacity:0;transform:translateY(8px) scale(.6)}
+      26%{opacity:1;transform:translateY(-6px) scale(1)}
+      34%{opacity:0;transform:translateY(-28px) scale(1.05)}
+      100%{opacity:0}
+    }
+    @keyframes eyesOpen{
+      0%,19%{opacity:1}
+      20%,34%{opacity:0}
+      35%,55%{opacity:1}
+      56%,76%{opacity:0}
+      77%,93%{opacity:0}
+      94%,100%{opacity:1}
+    }
+    @keyframes eyesHappy{
+      0%,19%{opacity:0}
+      20%,34%{opacity:1}
+      35%,100%{opacity:0}
+    }
+    @keyframes eyesSleep{
+      0%,76%{opacity:0}
+      77%,93%{opacity:1}
+      94%,100%{opacity:0}
+    }
+    @keyframes glassesOn{
+      0%,53%{opacity:0;transform:translateY(-36px)}
+      57%,74%{opacity:1;transform:translateY(0)}
+      77%,100%{opacity:0;transform:translateY(-28px)}
+    }
+    @keyframes pawWave{
+      0%,33%{opacity:0;transform:rotate(0deg)}
+      35%,53%{opacity:1}
+      38%,44%,50%{transform:rotate(-14deg)}
+      41%,47%{transform:rotate(10deg)}
+      55%,100%{opacity:0;transform:rotate(0deg)}
+    }
+    @keyframes bubbleHi{
+      0%,32%{opacity:0;transform:translateY(8px)}
+      35%,52%{opacity:1;transform:translateY(0)}
+      55%,100%{opacity:0;transform:translateY(-4px)}
+    }
+    @keyframes bubbleRole{
+      0%,54%{opacity:0;transform:translateY(8px)}
+      57%,74%{opacity:1;transform:translateY(0)}
+      77%,100%{opacity:0;transform:translateY(-4px)}
+    }
+    @keyframes zzz1{
+      0%,77%{opacity:0;transform:translate(0,0)}
+      81%{opacity:1}
+      92%,100%{opacity:0;transform:translate(16px,-34px)}
+    }
+    @keyframes zzz2{
+      0%,81%{opacity:0;transform:translate(0,0)}
+      85%{opacity:1}
+      94%,100%{opacity:0;transform:translate(20px,-40px)}
+    }
+    @keyframes moodHappy{
+      0%,76%{opacity:1}
+      77%,93%{opacity:0}
+      94%,100%{opacity:1}
+    }
+    @keyframes moodSleepy{
+      0%,76%{opacity:0}
+      77%,93%{opacity:1}
+      94%,100%{opacity:0}
+    }
+    @keyframes meterPop{
+      0%,22%{opacity:0}
+      25%,75%{opacity:1}
+      80%,100%{opacity:0}
+    }
+
+    .cloud1{animation:drift 7s ease-in-out infinite alternate}
+    .cloud2{animation:drift 8.5s ease-in-out infinite alternate-reverse}
+    .catWrap{animation:catHop 12s cubic-bezier(.3,.9,.4,1) infinite;transform-origin:258px 266px}
+    .tailWrap{animation:tailWag 2.2s ease-in-out infinite;transform-origin:300px 248px}
+    .breathe{animation:breathe 2.6s steps(1,end) infinite}
+    .commitDrop{animation:commitDrop 12s linear infinite;transform-origin:258px 190px}
+    .crumbL{animation:crumbL 12s linear infinite}
+    .crumbR{animation:crumbR 12s linear infinite}
+    .heartPop{animation:heartPop 12s ease-out infinite;transform-origin:314px 140px}
+    .eyesOpen{animation:eyesOpen 12s step-end infinite}
+    .eyesHappy{animation:eyesHappy 12s step-end infinite}
+    .eyesSleep{animation:eyesSleep 12s step-end infinite}
+    .glassesOn{animation:glassesOn 12s cubic-bezier(.25,1.3,.4,1) infinite}
+    .pawWave{animation:pawWave 12s ease-in-out infinite;transform-origin:210px 226px}
+    .bubbleHi{animation:bubbleHi 12s ease-out infinite}
+    .bubbleRole{animation:bubbleRole 12s ease-out infinite}
+    .zzz1{animation:zzz1 12s ease-out infinite}
+    .zzz2{animation:zzz2 12s ease-out infinite}
+    .moodHappy{animation:moodHappy 12s step-end infinite}
+    .moodSleepy{animation:moodSleepy 12s step-end infinite}
+
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none!important}
+      .eyesHappy,.eyesSleep,.glassesOn,.pawWave,.bubbleHi,.bubbleRole,.zzz1,.zzz2,.heartPop,.commitDrop,.crumbL,.crumbR,.moodSleepy{opacity:0!important}
+    }
+  </style>
+
+  <!-- Card frame -->
+  <rect x=".5" y=".5" width="829" height="329" rx="16" fill="#0A182F" stroke="#1F2E4A"/>
+  <text class="lbl" x="28" y="38">TINY CAT</text>
+
+  <!-- Left pixel stage -->
+  <g clip-path="url(#stageClip)" shape-rendering="crispEdges">
+    <rect x="28" y="54" width="470" height="250" fill="url(#sky)"/>
+    <rect x="28" y="54" width="470" height="250" fill="url(#pixGrid)"/>
+    <rect x="58" y="78" width="4" height="4" fill="#6D9EF2" style="animation:twinkle 3.2s ease-in-out 0.0s infinite"/><rect x="112" y="118" width="3" height="3" fill="#3558A8" style="animation:twinkle 3.2s ease-in-out 0.7s infinite"/><rect x="182" y="72" width="3" height="3" fill="#6D9EF2" style="animation:twinkle 3.2s ease-in-out 1.3s infinite"/><rect x="292" y="92" width="4" height="4" fill="#6D9EF2" style="animation:twinkle 3.2s ease-in-out 0.4s infinite"/><rect x="338" y="128" width="3" height="3" fill="#3558A8" style="animation:twinkle 3.2s ease-in-out 1.9s infinite"/><rect x="430" y="82" width="4" height="4" fill="#6D9EF2" style="animation:twinkle 3.2s ease-in-out 1.0s infinite"/><rect x="456" y="134" width="3" height="3" fill="#3558A8" style="animation:twinkle 3.2s ease-in-out 2.3s infinite"/><rect x="74" y="174" width="3" height="3" fill="#3558A8" style="animation:twinkle 3.2s ease-in-out 1.5s infinite"/><rect x="398" y="182" width="3" height="3" fill="#6D9EF2" style="animation:twinkle 3.2s ease-in-out 0.8s infinite"/><rect x="452" y="224" width="3" height="3" fill="#3558A8" style="animation:twinkle 3.2s ease-in-out 2.0s infinite"/>
+
+    <g class="cloud1"><rect x="68" y="72" width="18" height="6" fill="#3A64BD"/><rect x="62" y="78" width="36" height="6" fill="#294D9E"/><rect x="56" y="84" width="48" height="6" fill="#294D9E"/><rect x="68" y="78" width="18" height="3" fill="#3A64BD"/></g>
+    <g class="cloud2"><rect x="384" y="66" width="18" height="6" fill="#3A64BD"/><rect x="378" y="72" width="36" height="6" fill="#294D9E"/><rect x="372" y="78" width="48" height="6" fill="#294D9E"/><rect x="384" y="72" width="18" height="3" fill="#3A64BD"/></g>
+
+    <!-- Ground ledge -->
+    <rect x="28" y="264" width="470" height="40" fill="#081228"/>
+    <rect x="28" y="264" width="470" height="4" fill="#1E3A78"/>
+    <rect x="48" y="276" width="6" height="4" fill="#152A5E"/><rect x="92" y="286" width="6" height="4" fill="#152A5E"/><rect x="138" y="274" width="6" height="4" fill="#152A5E"/><rect x="298" y="284" width="6" height="4" fill="#152A5E"/><rect x="356" y="276" width="6" height="4" fill="#152A5E"/><rect x="412" y="288" width="6" height="4" fill="#152A5E"/><rect x="454" y="274" width="6" height="4" fill="#152A5E"/>
+
+    <!-- Subtle ground shadow under cat -->
+    <rect x="210" y="262" width="96" height="4" fill="#060E20" opacity="0.55"/>
+
+    <!-- Tiny pixel cat -->
+    <g class="catWrap">
+      <g class="tailWrap"><rect x="318" y="218" width="12" height="6" fill="#11192C"/><rect x="312" y="224" width="6" height="6" fill="#11192C"/><rect x="318" y="224" width="12" height="6" fill="#F59E42"/><rect x="330" y="224" width="6" height="6" fill="#11192C"/><rect x="312" y="230" width="6" height="6" fill="#11192C"/><rect x="318" y="230" width="6" height="6" fill="#F59E42"/><rect x="324" y="230" width="6" height="6" fill="#D97822"/><rect x="330" y="230" width="6" height="6" fill="#11192C"/><rect x="312" y="236" width="6" height="6" fill="#11192C"/><rect x="318" y="236" width="12" height="6" fill="#F59E42"/><rect x="330" y="236" width="6" height="6" fill="#11192C"/><rect x="306" y="242" width="6" height="6" fill="#11192C"/><rect x="312" y="242" width="6" height="6" fill="#F59E42"/><rect x="318" y="242" width="6" height="6" fill="#D97822"/><rect x="324" y="242" width="6" height="6" fill="#11192C"/><rect x="300" y="248" width="6" height="6" fill="#11192C"/><rect x="306" y="248" width="6" height="6" fill="#F59E42"/><rect x="312" y="248" width="6" height="6" fill="#11192C"/></g>
+      <g class="breathe">
+        <rect x="222" y="146" width="6" height="6" fill="#11192C"/><rect x="288" y="146" width="6" height="6" fill="#11192C"/><rect x="216" y="152" width="6" height="6" fill="#11192C"/><rect x="222" y="152" width="6" height="6" fill="#F59E42"/><rect x="228" y="152" width="6" height="6" fill="#11192C"/><rect x="282" y="152" width="6" height="6" fill="#11192C"/><rect x="288" y="152" width="6" height="6" fill="#F59E42"/><rect x="294" y="152" width="6" height="6" fill="#11192C"/><rect x="216" y="158" width="6" height="6" fill="#11192C"/><rect x="222" y="158" width="6" height="6" fill="#F59E42"/><rect x="228" y="158" width="6" height="6" fill="#F6A5B7"/><rect x="234" y="158" width="6" height="6" fill="#11192C"/><rect x="276" y="158" width="6" height="6" fill="#11192C"/><rect x="282" y="158" width="6" height="6" fill="#F6A5B7"/><rect x="288" y="158" width="6" height="6" fill="#F59E42"/><rect x="294" y="158" width="6" height="6" fill="#11192C"/><rect x="216" y="164" width="6" height="6" fill="#11192C"/><rect x="222" y="164" width="6" height="6" fill="#F59E42"/><rect x="228" y="164" width="6" height="6" fill="#F6A5B7"/><rect x="234" y="164" width="6" height="6" fill="#F59E42"/><rect x="240" y="164" width="36" height="6" fill="#11192C"/><rect x="276" y="164" width="6" height="6" fill="#F59E42"/><rect x="282" y="164" width="6" height="6" fill="#F6A5B7"/><rect x="288" y="164" width="6" height="6" fill="#F59E42"/><rect x="294" y="164" width="6" height="6" fill="#11192C"/><rect x="210" y="170" width="6" height="6" fill="#11192C"/><rect x="216" y="170" width="12" height="6" fill="#FAF6F0"/><rect x="228" y="170" width="12" height="6" fill="#F59E42"/><rect x="240" y="170" width="12" height="6" fill="#D97822"/><rect x="252" y="170" width="12" height="6" fill="#F59E42"/><rect x="264" y="170" width="12" height="6" fill="#D97822"/><rect x="276" y="170" width="12" height="6" fill="#F59E42"/><rect x="288" y="170" width="12" height="6" fill="#FAF6F0"/><rect x="300" y="170" width="6" height="6" fill="#11192C"/><rect x="210" y="176" width="6" height="6" fill="#11192C"/><rect x="216" y="176" width="18" height="6" fill="#FAF6F0"/><rect x="234" y="176" width="48" height="6" fill="#F59E42"/><rect x="282" y="176" width="18" height="6" fill="#FAF6F0"/><rect x="300" y="176" width="6" height="6" fill="#11192C"/><rect x="210" y="182" width="6" height="6" fill="#11192C"/><rect x="216" y="182" width="36" height="6" fill="#FAF6F0"/><rect x="252" y="182" width="12" height="6" fill="#F59E42"/><rect x="264" y="182" width="36" height="6" fill="#FAF6F0"/><rect x="300" y="182" width="6" height="6" fill="#11192C"/><rect x="210" y="188" width="6" height="6" fill="#11192C"/><rect x="216" y="188" width="84" height="6" fill="#FAF6F0"/><rect x="300" y="188" width="6" height="6" fill="#11192C"/><rect x="210" y="194" width="6" height="6" fill="#11192C"/><rect x="216" y="194" width="84" height="6" fill="#FAF6F0"/><rect x="300" y="194" width="6" height="6" fill="#11192C"/><rect x="210" y="200" width="6" height="6" fill="#11192C"/><rect x="216" y="200" width="84" height="6" fill="#FAF6F0"/><rect x="300" y="200" width="6" height="6" fill="#11192C"/><rect x="210" y="206" width="6" height="6" fill="#11192C"/><rect x="216" y="206" width="6" height="6" fill="#FAF6F0"/><rect x="222" y="206" width="6" height="6" fill="#F6A5B7"/><rect x="228" y="206" width="60" height="6" fill="#FAF6F0"/><rect x="288" y="206" width="6" height="6" fill="#F6A5B7"/><rect x="294" y="206" width="6" height="6" fill="#FAF6F0"/><rect x="300" y="206" width="6" height="6" fill="#11192C"/><rect x="216" y="212" width="6" height="6" fill="#11192C"/><rect x="222" y="212" width="72" height="6" fill="#FAF6F0"/><rect x="294" y="212" width="6" height="6" fill="#11192C"/><rect x="216" y="218" width="12" height="6" fill="#11192C"/><rect x="228" y="218" width="24" height="6" fill="#4C8DF6"/><rect x="252" y="218" width="12" height="6" fill="#F8CE52"/><rect x="264" y="218" width="24" height="6" fill="#4C8DF6"/><rect x="288" y="218" width="12" height="6" fill="#11192C"/><rect x="210" y="224" width="6" height="6" fill="#11192C"/><rect x="216" y="224" width="12" height="6" fill="#FAF6F0"/><rect x="228" y="224" width="12" height="6" fill="#E2DACE"/><rect x="240" y="224" width="12" height="6" fill="#FAF6F0"/><rect x="252" y="224" width="6" height="6" fill="#F8CE52"/><rect x="258" y="224" width="6" height="6" fill="#D49B1E"/><rect x="264" y="224" width="12" height="6" fill="#FAF6F0"/><rect x="276" y="224" width="12" height="6" fill="#E2DACE"/><rect x="288" y="224" width="12" height="6" fill="#FAF6F0"/><rect x="300" y="224" width="6" height="6" fill="#11192C"/><rect x="210" y="230" width="6" height="6" fill="#11192C"/><rect x="216" y="230" width="18" height="6" fill="#FAF6F0"/><rect x="234" y="230" width="6" height="6" fill="#E2DACE"/><rect x="240" y="230" width="42" height="6" fill="#FAF6F0"/><rect x="282" y="230" width="6" height="6" fill="#E2DACE"/><rect x="288" y="230" width="12" height="6" fill="#FAF6F0"/><rect x="300" y="230" width="6" height="6" fill="#11192C"/><rect x="210" y="236" width="6" height="6" fill="#11192C"/><rect x="216" y="236" width="18" height="6" fill="#FAF6F0"/><rect x="234" y="236" width="6" height="6" fill="#E2DACE"/><rect x="240" y="236" width="42" height="6" fill="#FAF6F0"/><rect x="282" y="236" width="6" height="6" fill="#E2DACE"/><rect x="288" y="236" width="12" height="6" fill="#FAF6F0"/><rect x="300" y="236" width="6" height="6" fill="#11192C"/><rect x="210" y="242" width="6" height="6" fill="#11192C"/><rect x="216" y="242" width="18" height="6" fill="#FAF6F0"/><rect x="234" y="242" width="6" height="6" fill="#E2DACE"/><rect x="240" y="242" width="42" height="6" fill="#FAF6F0"/><rect x="282" y="242" width="6" height="6" fill="#E2DACE"/><rect x="288" y="242" width="12" height="6" fill="#FAF6F0"/><rect x="300" y="242" width="6" height="6" fill="#11192C"/><rect x="216" y="248" width="12" height="6" fill="#11192C"/><rect x="228" y="248" width="6" height="6" fill="#FAF6F0"/><rect x="234" y="248" width="6" height="6" fill="#E2DACE"/><rect x="240" y="248" width="48" height="6" fill="#FAF6F0"/><rect x="288" y="248" width="6" height="6" fill="#E2DACE"/><rect x="294" y="248" width="6" height="6" fill="#11192C"/><rect x="222" y="254" width="12" height="6" fill="#11192C"/><rect x="234" y="254" width="6" height="6" fill="#FAF6F0"/><rect x="240" y="254" width="12" height="6" fill="#11192C"/><rect x="264" y="254" width="12" height="6" fill="#11192C"/><rect x="276" y="254" width="6" height="6" fill="#FAF6F0"/><rect x="282" y="254" width="12" height="6" fill="#11192C"/><rect x="228" y="260" width="12" height="6" fill="#11192C"/><rect x="276" y="260" width="12" height="6" fill="#11192C"/>
+        <rect x="198" y="194" width="12" height="6" fill="#7FA2E0"/><rect x="306" y="194" width="12" height="6" fill="#7FA2E0"/><rect x="198" y="206" width="12" height="6" fill="#7FA2E0"/><rect x="306" y="206" width="12" height="6" fill="#7FA2E0"/>
+        <g class="eyesOpen"><rect x="234" y="188" width="12" height="12" fill="#11192C"/><rect x="270" y="188" width="12" height="12" fill="#11192C"/><rect x="234" y="188" width="6" height="6" fill="#FFFFFF"/><rect x="270" y="188" width="6" height="6" fill="#FFFFFF"/></g>
+        <g class="eyesHappy" style="opacity:0"><rect x="234" y="188" width="12" height="6" fill="#11192C"/><rect x="228" y="194" width="6" height="6" fill="#11192C"/><rect x="246" y="194" width="6" height="6" fill="#11192C"/><rect x="270" y="188" width="12" height="6" fill="#11192C"/><rect x="264" y="194" width="6" height="6" fill="#11192C"/><rect x="282" y="194" width="6" height="6" fill="#11192C"/></g>
+        <g class="eyesSleep" style="opacity:0"><rect x="234" y="194" width="12" height="6" fill="#11192C"/><rect x="270" y="194" width="12" height="6" fill="#11192C"/></g>
+        <rect x="252" y="200" width="12" height="6" fill="#EA7B95"/><rect x="246" y="206" width="6" height="3" fill="#11192C"/><rect x="252" y="209" width="12" height="3" fill="#11192C"/><rect x="264" y="206" width="6" height="3" fill="#11192C"/>
+        <g class="glassesOn" style="opacity:0"><rect x="216" y="188" width="12" height="6" fill="#0D1526"/><rect x="288" y="188" width="12" height="6" fill="#0D1526"/><rect x="228" y="188" width="24" height="12" fill="#0D1526"/><rect x="264" y="188" width="24" height="12" fill="#0D1526"/><rect x="252" y="188" width="12" height="6" fill="#0D1526"/><rect x="228" y="188" width="6" height="6" fill="#6D9EF2"/><rect x="234" y="194" width="6" height="3" fill="#9FC3FF"/><rect x="264" y="188" width="6" height="6" fill="#6D9EF2"/><rect x="270" y="194" width="6" height="3" fill="#9FC3FF"/></g>
+        <g class="pawWave" style="opacity:0"><rect x="204" y="212" width="12" height="18" fill="#11192C"/><rect x="206" y="214" width="8" height="14" fill="#FAF6F0"/><rect x="207" y="218" width="4" height="4" fill="#F6A5B7"/></g>
+      </g>
+    </g>
+
+    <!-- Falling GitHub commit block -->
+    <g class="commitDrop" style="opacity:0">
+      <rect x="251" y="183" width="16" height="16" fill="#26A641"/>
+      <rect x="253" y="185" width="12" height="12" fill="#39D353"/>
+      <rect x="255" y="187" width="6" height="3" fill="#7EE787"/>
+    </g>
+
+    <!-- Tiny pixel crumbs after munching -->
+    <rect class="crumbL" x="248" y="196" width="5" height="5" fill="#39D353" style="opacity:0"/>
+    <rect class="crumbR" x="266" y="196" width="5" height="5" fill="#7EE787" style="opacity:0"/>
+
+    <!-- Floating pixel heart -->
+    <g class="heartPop" style="opacity:0"><rect x="304" y="128" width="8" height="4" fill="#F4729B"/><rect x="316" y="128" width="8" height="4" fill="#F4729B"/><rect x="300" y="132" width="28" height="4" fill="#F4729B"/><rect x="300" y="136" width="28" height="4" fill="#F4729B"/><rect x="304" y="140" width="20" height="4" fill="#F4729B"/><rect x="308" y="144" width="12" height="4" fill="#F4729B"/><rect x="312" y="148" width="4" height="4" fill="#F4729B"/></g>
+
+    <!-- Speech bubbles -->
+    <g class="bubbleHi" style="opacity:0"><rect x="180" y="76" width="156" height="36" rx="4" fill="#F5F8FD" stroke="#101829" stroke-width="2.5"/><rect x="254" y="111" width="8" height="6" fill="#F5F8FD"/><rect x="252" y="112" width="2" height="6" fill="#101829"/><rect x="262" y="112" width="2" height="6" fill="#101829"/><rect x="254" y="118" width="8" height="2" fill="#101829"/><text x="258.0" y="98.5" text-anchor="middle" class="bbl" fill="#0A182F">hi, i&#x27;m tanvir!</text></g>
+    <g class="bubbleRole" style="opacity:0"><rect x="160" y="76" width="196" height="36" rx="4" fill="#F5F8FD" stroke="#101829" stroke-width="2.5"/><rect x="254" y="111" width="8" height="6" fill="#F5F8FD"/><rect x="252" y="112" width="2" height="6" fill="#101829"/><rect x="262" y="112" width="2" height="6" fill="#101829"/><rect x="254" y="118" width="8" height="2" fill="#101829"/><text x="258.0" y="98.5" text-anchor="middle" class="bbl" fill="#0A182F">cse student @ aiub</text></g>
+
+    <!-- Sleepy floating zzz -->
+    <text class="zzz zzz1" x="310" y="168" style="opacity:0">z</text>
+    <text class="zzz zzz2" x="324" y="152" style="opacity:0">Z</text>
+  </g>
+
+  <!-- Right stats panel -->
+  <text class="k" x="532" y="92">MOOD</text>
+  <text class="v moodHappy" x="656" y="92">happy</text>
+  <text class="v moodSleepy" x="656" y="92" style="opacity:0">sleepy</text>
+
+  <text class="k" x="532" y="120">FED THIS WEEK</text>
+  <text class="v" x="656" y="120">0 contributions</text>
+
+  <text class="k" x="532" y="148">STREAK</text>
+  <text class="v" x="656" y="148">0 days</text>
+
+  <text class="k" x="532" y="176">AGE</text>
+  <text class="v" x="656" y="176">1423 days</text>
+
+  <text class="k" x="532" y="204">LOVE</text>
+  <g shape-rendering="crispEdges"><rect x="656.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="656" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="671.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="671" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="686.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="686" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="701.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="701" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="716.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="716" y="194" width="12" height="12" fill="#6D9EF2" style="opacity:0;animation:meterPop 12s linear infinite"/><rect x="731.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="746.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="761.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="776.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="791.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/></g>
+
+  <text class="cap" x="532" y="270">it purrs for my commits</text>
+  <text class="cap" x="532" y="292">no commits, it naps</text>
+</svg>
