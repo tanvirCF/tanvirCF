@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-pet
+  cancel-in-progress: false
+
 jobs:
   update-pet:
     runs-on: ubuntu-latest
@@ -31,13 +35,22 @@ jobs:
         run: python3 scripts/generate_pet.py --out-dir pet
 
       - name: Commit updated SVGs
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pet/pet-dark.svg pet/pet-light.svg
           if git diff --staged --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "Update pixel cat stats"
-            git push
+            exit 0
           fi
+          git commit -m "Update pixel cat stats"
+          for i in 1 2 3; do
+            if git push origin "HEAD:${BRANCH}"; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $i), rebasing onto latest origin/${BRANCH} and retrying..."
+            git pull --rebase --autostash -X theirs origin "${BRANCH}"
+          done
+          exit 1
