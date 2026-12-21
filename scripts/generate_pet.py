@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate theme-aware animated pixel cat SVGs for tanvirCF's GitHub profile README.
 
-Uses live GitHub stats from the GraphQL API when GITHUB_TOKEN/GH_TOKEN is present,
-or falls back to scraping the public GitHub contributions calendar HTML.
+Reads live stats from the GitHub GraphQL API (needs GITHUB_TOKEN or GH_TOKEN, e.g.
+`GH_TOKEN=$(gh auth token)`). Exits without touching the SVGs if the stats can't be fetched,
+so a network hiccup never commits a zeroed-out cat. Use --offline to render without the API.
 """
 
 from __future__ import annotations
@@ -12,14 +13,13 @@ import datetime as dt
 import html
 import json
 import os
-import re
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 DEFAULT_USERNAME = "tanvirCF"
-# Earliest known commit in tanvirCF/tanvirCF; overridden by GitHub API createdAt when available.
-DEFAULT_CREATED_AT = dt.date(2023, 1, 27)
+CREATED_AT = dt.date(2023, 1, 15)  # GitHub account creation date: the cat's birthday
 
 
 THEMES = {
@@ -72,125 +72,49 @@ THEMES = {
 }
 
 
-def compute_streak(day_counts: list[tuple[dt.date, int]], today: dt.date) -> int:
-    """Compute current consecutive contribution streak ending today (or yesterday)."""
-    if not day_counts:
-        return 0
-    counts = dict(day_counts)
-    cursor = today
-    if counts.get(cursor, 0) == 0:
-        cursor = today - dt.timedelta(days=1)
-    streak = 0
-    while counts.get(cursor, 0) > 0:
-        streak += 1
-        cursor -= dt.timedelta(days=1)
-    return streak
-
-
-def fetch_stats_graphql(username: str, token: str) -> dict | None:
+def fetch_stats(username: str, token: str) -> dict | None:
+    """This week's and this year's contributions plus the streak ending today (or yesterday)."""
     query = """
     query($login: String!) {
       user(login: $login) {
-        createdAt
         contributionsCollection {
           contributionCalendar {
             totalContributions
-            weeks {
-              contributionDays {
-                date
-                contributionCount
-              }
-            }
+            weeks { contributionDays { date contributionCount } }
           }
         }
       }
     }
     """
-    payload = json.dumps({"query": query, "variables": {"login": username}}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=payload,
+        data=json.dumps({"query": query, "variables": {"login": username}}).encode(),
         headers={
             "Authorization": f"bearer {token}",
             "Content-Type": "application/json",
             "User-Agent": "tanvirCF-pet-generator",
         },
-        method="POST",
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            cal = json.load(resp)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    except (OSError, ValueError, KeyError, TypeError):
         return None
 
-    user = (data.get("data") or {}).get("user")
-    if not user:
-        return None
-
-    created_date = dt.date.fromisoformat(user["createdAt"][:10])
-    cal = user["contributionsCollection"]["contributionCalendar"]
-    day_counts: list[tuple[dt.date, int]] = []
-    for week in cal["weeks"]:
-        for day in week["contributionDays"]:
-            day_counts.append((dt.date.fromisoformat(day["date"]), int(day["contributionCount"])))
-
-    today = dt.date.today()
-    week_cutoff = today - dt.timedelta(days=6)
-    week_contribs = sum(c for d, c in day_counts if week_cutoff <= d <= today)
-    streak = compute_streak(day_counts, today)
-    age_days = max(1, (today - created_date).days)
-    return {
-        "week_contribs": week_contribs,
-        "year_contribs": int(cal["totalContributions"]),
-        "streak_days": streak,
-        "age_days": age_days,
-        "created_at": created_date.isoformat(),
-        "source": "graphql",
+    counts = {
+        dt.date.fromisoformat(day["date"]): day["contributionCount"]
+        for week in cal["weeks"]
+        for day in week["contributionDays"]
     }
-
-
-def fetch_stats_html(username: str) -> dict | None:
-    url = f"https://github.com/users/{username}/contributions"
-    req = urllib.request.Request(url, headers={"User-Agent": "tanvirCF-pet-generator"})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            body = resp.read().decode("utf-8", errors="ignore")
-    except (urllib.error.URLError, TimeoutError):
-        return None
-
-    # Map tool-tip id -> count from "12 contributions on December 5th." or "No contributions on ..."
-    tip_counts: dict[str, int] = {}
-    for m in re.finditer(r'for="(contribution-day-component-[^"]+)"[^>]*>\s*(No|\d+)\s+contribution', body):
-        raw = m.group(2)
-        tip_counts[m.group(1)] = 0 if raw == "No" else int(raw)
-
-    day_counts: list[tuple[dt.date, int]] = []
-    for m in re.finditer(
-        r'id="(contribution-day-component-[^"]+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="([0-4])"',
-        body,
-    ):
-        cid, dstr, level = m.group(1), m.group(2), int(m.group(3))
-        count = tip_counts.get(cid, level)
-        day_counts.append((dt.date.fromisoformat(dstr), count))
-
-    if not day_counts:
-        # Fallback alternate attribute ordering
-        for m in re.finditer(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="([0-4])"', body):
-            day_counts.append((dt.date.fromisoformat(m.group(1)), int(m.group(2))))
-
     today = dt.date.today()
-    week_cutoff = today - dt.timedelta(days=6)
-    week_contribs = sum(c for d, c in day_counts if week_cutoff <= d <= today)
-    year_contribs = sum(c for _, c in day_counts)
-    streak = compute_streak(day_counts, today)
-    age_days = max(1, (today - DEFAULT_CREATED_AT).days)
+    last = today if counts.get(today) else today - dt.timedelta(days=1)
+    streak = 0
+    while counts.get(last - dt.timedelta(days=streak)):
+        streak += 1
     return {
-        "week_contribs": week_contribs,
-        "year_contribs": year_contribs,
-        "streak_days": streak,
-        "age_days": age_days,
-        "created_at": DEFAULT_CREATED_AT.isoformat(),
-        "source": "html",
+        "week": sum(counts.get(today - dt.timedelta(days=i), 0) for i in range(7)),
+        "year": cal["totalContributions"],
+        "streak": streak,
     }
 
 
@@ -253,20 +177,8 @@ def build_cat_layers(t: dict[str, str], ox: int = 198, oy: int = 146, px: int = 
         ".....OO......OO.....",
     ]
 
-    # Small whiskers extending subtly from cheeks
-    whisker_rows = [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "OO................OO",
-        "....................",
-        "OO................OO",
-    ]
+    # Small whiskers extending subtly from cheeks (rows 8 and 10)
+    whisker_rows = ["OO................OO", "", "OO................OO"]
 
     # Curled ginger-and-cream tail attached smoothly to right lower hip
     tail_rows = [
@@ -278,55 +190,27 @@ def build_cat_layers(t: dict[str, str], ox: int = 198, oy: int = 146, px: int = 
         "OGO...",
     ]
 
-    # Normal awake eyes with white pixel sparkle + tiny pink nose + cute w-mouth
-    eyes_open_rows = [
-        "......OO....OO......",  # row 7
-        "......WO....WO......",  # row 8 — wait: let's render crisp black eyes with top-left shine!
-    ]
-    # Better: draw eyes directly for exact sparkle placement
-    eyes_open = (
-        f'<rect x="{ox + 6 * px}" y="{oy + 7 * px}" width="{2 * px}" height="{2 * px}" fill="#11192C"/>'
-        f'<rect x="{ox + 12 * px}" y="{oy + 7 * px}" width="{2 * px}" height="{2 * px}" fill="#11192C"/>'
-        f'<rect x="{ox + 6 * px}" y="{oy + 7 * px}" width="{px}" height="{px}" fill="#FFFFFF"/>'
-        f'<rect x="{ox + 12 * px}" y="{oy + 7 * px}" width="{px}" height="{px}" fill="#FFFFFF"/>'
-    )
-    del eyes_open_rows
+    def cells(fill: str, *boxes: tuple[float, float, float, float]) -> str:
+        """Rects in grid units (x, y, w, h); halves allowed."""
+        return "".join(
+            f'<rect x="{ox + x * px:g}" y="{oy + y * px:g}" width="{w * px:g}" height="{h * px:g}" fill="{fill}"/>'
+            for x, y, w, h in boxes
+        )
 
+    ink = cat_pal["O"]
+    # Awake eyes with a white top-left sparkle
+    eyes_open = cells(ink, (6, 7, 2, 2), (12, 7, 2, 2)) + cells("#FFFFFF", (6, 7, 1, 1), (12, 7, 1, 1))
     # Happy ^ ^ squint eyes
-    eyes_happy = (
-        f'<rect x="{ox + 6 * px}" y="{oy + 7 * px}" width="{2 * px}" height="{px}" fill="#11192C"/>'
-        f'<rect x="{ox + 5 * px}" y="{oy + 8 * px}" width="{px}" height="{px}" fill="#11192C"/>'
-        f'<rect x="{ox + 8 * px}" y="{oy + 8 * px}" width="{px}" height="{px}" fill="#11192C"/>'
-        f'<rect x="{ox + 12 * px}" y="{oy + 7 * px}" width="{2 * px}" height="{px}" fill="#11192C"/>'
-        f'<rect x="{ox + 11 * px}" y="{oy + 8 * px}" width="{px}" height="{px}" fill="#11192C"/>'
-        f'<rect x="{ox + 14 * px}" y="{oy + 8 * px}" width="{px}" height="{px}" fill="#11192C"/>'
-    )
-
+    eyes_happy = cells(ink, (6, 7, 2, 1), (5, 8, 1, 1), (8, 8, 1, 1), (12, 7, 2, 1), (11, 8, 1, 1), (14, 8, 1, 1))
     # Sleepy closed - - eyes
-    eyes_sleep = (
-        f'<rect x="{ox + 6 * px}" y="{oy + 8 * px}" width="{2 * px}" height="{px}" fill="#11192C"/>'
-        f'<rect x="{ox + 12 * px}" y="{oy + 8 * px}" width="{2 * px}" height="{px}" fill="#11192C"/>'
-    )
-
-    # Tiny pink nose + cute pixel mouth
-    nose_mouth = (
-        f'<rect x="{ox + 9 * px}" y="{oy + 9 * px}" width="{2 * px}" height="{px}" fill="#EA7B95"/>'
-        f'<rect x="{ox + 8 * px}" y="{oy + 10 * px}" width="{px}" height="{px // 2}" fill="#11192C"/>'
-        f'<rect x="{ox + 9 * px}" y="{oy + 10 * px + px // 2}" width="{2 * px}" height="{px // 2}" fill="#11192C"/>'
-        f'<rect x="{ox + 11 * px}" y="{oy + 10 * px}" width="{px}" height="{px // 2}" fill="#11192C"/>'
-    )
-
-    # Cool dark pixel sunglasses
+    eyes_sleep = cells(ink, (6, 8, 2, 1), (12, 8, 2, 1))
+    # Tiny pink nose + cute pixel w-mouth
+    nose_mouth = cells("#EA7B95", (9, 9, 2, 1)) + cells(ink, (8, 10, 1, 0.5), (9, 10.5, 2, 0.5), (11, 10, 1, 0.5))
+    # Cool dark pixel sunglasses with lens glints
     glasses = (
-        f'<rect x="{ox + 3 * px}" y="{oy + 7 * px}" width="{2 * px}" height="{px}" fill="#0D1526"/>'
-        f'<rect x="{ox + 15 * px}" y="{oy + 7 * px}" width="{2 * px}" height="{px}" fill="#0D1526"/>'
-        f'<rect x="{ox + 5 * px}" y="{oy + 7 * px}" width="{4 * px}" height="{2 * px}" fill="#0D1526"/>'
-        f'<rect x="{ox + 11 * px}" y="{oy + 7 * px}" width="{4 * px}" height="{2 * px}" fill="#0D1526"/>'
-        f'<rect x="{ox + 9 * px}" y="{oy + 7 * px}" width="{2 * px}" height="{px}" fill="#0D1526"/>'
-        f'<rect x="{ox + 5 * px}" y="{oy + 7 * px}" width="{px}" height="{px}" fill="#6D9EF2"/>'
-        f'<rect x="{ox + 6 * px}" y="{oy + 8 * px}" width="{px}" height="{px // 2}" fill="#9FC3FF"/>'
-        f'<rect x="{ox + 11 * px}" y="{oy + 7 * px}" width="{px}" height="{px}" fill="#6D9EF2"/>'
-        f'<rect x="{ox + 12 * px}" y="{oy + 8 * px}" width="{px}" height="{px // 2}" fill="#9FC3FF"/>'
+        cells("#0D1526", (3, 7, 2, 1), (15, 7, 2, 1), (5, 7, 4, 2), (11, 7, 4, 2), (9, 7, 2, 1))
+        + cells("#6D9EF2", (5, 7, 1, 1), (11, 7, 1, 1))
+        + cells("#9FC3FF", (6, 8, 1, 0.5), (12, 8, 1, 0.5))
     )
 
     # Raised tiny waving paw (left side, shown when saying hi)
@@ -338,7 +222,7 @@ def build_cat_layers(t: dict[str, str], ox: int = 198, oy: int = 146, px: int = 
 
     return {
         "body": pixels_to_rects(body_rows, cat_pal, ox, oy, px),
-        "whiskers": pixels_to_rects(whisker_rows, {"O": "#7FA2E0"}, ox, oy, px),
+        "whiskers": pixels_to_rects(whisker_rows, {"O": "#7FA2E0"}, ox, oy + 8 * px, px),
         "tail": pixels_to_rects(tail_rows, cat_pal, ox + 17 * px, oy + 12 * px, px),
         "eyes_open": eyes_open,
         "eyes_happy": eyes_happy,
@@ -395,10 +279,7 @@ def build_speech_bubble(
 
 def render_svg(theme_name: str, stats: dict) -> str:
     t = THEMES[theme_name]
-    week = int(stats["week_contribs"])
-    streak = int(stats["streak_days"])
-    age = int(stats["age_days"])
-    year = int(stats.get("year_contribs", 0))
+    week, streak, age, year = (int(stats[k]) for k in ("week", "streak", "age", "year"))
 
     contrib_word = "contribution" if week == 1 else "contributions"
     streak_word = "day" if streak == 1 else "days"
@@ -412,7 +293,7 @@ def render_svg(theme_name: str, stats: dict) -> str:
     else:
         love_filled = 4
 
-    mood_idle = "sleepy" if week == 0 else "cozy"
+    mood = "happy" if week > 0 else "sleepy"
     aria = (
         f"a tiny pixel cat that eats my commits. it hops up, says hi, i'm tanvir, "
         f"then puts on its sunglasses for cse student at aiub. "
@@ -583,16 +464,6 @@ def render_svg(theme_name: str, stats: dict) -> str:
       85%{{opacity:1}}
       94%,100%{{opacity:0;transform:translate(20px,-40px)}}
     }}
-    @keyframes moodHappy{{
-      0%,76%{{opacity:1}}
-      77%,93%{{opacity:0}}
-      94%,100%{{opacity:1}}
-    }}
-    @keyframes moodSleepy{{
-      0%,76%{{opacity:0}}
-      77%,93%{{opacity:1}}
-      94%,100%{{opacity:0}}
-    }}
     @keyframes meterPop{{
       0%,22%{{opacity:0}}
       25%,75%{{opacity:1}}
@@ -617,12 +488,10 @@ def render_svg(theme_name: str, stats: dict) -> str:
     .bubbleRole{{animation:bubbleRole 12s ease-out infinite}}
     .zzz1{{animation:zzz1 12s ease-out infinite}}
     .zzz2{{animation:zzz2 12s ease-out infinite}}
-    .moodHappy{{animation:moodHappy 12s step-end infinite}}
-    .moodSleepy{{animation:moodSleepy 12s step-end infinite}}
 
     @media (prefers-reduced-motion:reduce){{
       *{{animation:none!important}}
-      .eyesHappy,.eyesSleep,.glassesOn,.pawWave,.bubbleHi,.bubbleRole,.zzz1,.zzz2,.heartPop,.commitDrop,.crumbL,.crumbR,.moodSleepy{{opacity:0!important}}
+      .eyesHappy,.eyesSleep,.glassesOn,.pawWave,.bubbleHi,.bubbleRole,.zzz1,.zzz2,.heartPop,.commitDrop,.crumbL,.crumbR{{opacity:0!important}}
     }}
   </style>
 
@@ -687,8 +556,7 @@ def render_svg(theme_name: str, stats: dict) -> str:
 
   <!-- Right stats panel -->
   <text class="k" x="532" y="92">MOOD</text>
-  <text class="v moodHappy" x="656" y="92">happy</text>
-  <text class="v moodSleepy" x="656" y="92" style="opacity:0">{mood_idle}</text>
+  <text class="v" x="656" y="92">{mood}</text>
 
   <text class="k" x="532" y="120">FED THIS WEEK</text>
   <text class="v" x="656" y="120">{week} {contrib_word}</text>
@@ -712,37 +580,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate animated pixel cat SVGs for GitHub profile README.")
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", DEFAULT_USERNAME))
     parser.add_argument("--out-dir", default="pet")
-    parser.add_argument("--offline", action="store_true", help="Skip network requests and use fallback/override stats.")
+    parser.add_argument("--offline", action="store_true", help="Skip the API; stats are zero unless overridden.")
     parser.add_argument("--week", type=int, default=None, help="Override weekly contributions count.")
     parser.add_argument("--streak", type=int, default=None, help="Override streak days.")
     parser.add_argument("--age", type=int, default=None, help="Override age days.")
     args = parser.parse_args()
 
-    stats: dict | None = None
-    if not args.offline:
+    if args.offline:
+        stats = {"week": 0, "year": 0, "streak": 0}
+    else:
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-        if token:
-            stats = fetch_stats_graphql(args.username, token)
+        stats = fetch_stats(args.username, token) if token else None
         if stats is None:
-            stats = fetch_stats_html(args.username)
-
-    if stats is None:
-        today = dt.date.today()
-        stats = {
-            "week_contribs": 0,
-            "year_contribs": 0,
-            "streak_days": 0,
-            "age_days": max(1, (today - DEFAULT_CREATED_AT).days),
-            "created_at": DEFAULT_CREATED_AT.isoformat(),
-            "source": "fallback",
-        }
-
-    if args.week is not None:
-        stats["week_contribs"] = args.week
-    if args.streak is not None:
-        stats["streak_days"] = args.streak
-    if args.age is not None:
-        stats["age_days"] = args.age
+            sys.exit("Could not fetch GitHub stats (is GITHUB_TOKEN or GH_TOKEN set?). SVGs left unchanged.")
+    stats["age"] = max(1, (dt.date.today() - CREATED_AT).days)
+    for key in ("week", "streak", "age"):
+        if getattr(args, key) is not None:
+            stats[key] = getattr(args, key)
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -750,11 +604,7 @@ def main() -> None:
         svg = render_svg(theme_name, stats)
         (out_dir / f"pet-{theme_name}.svg").write_text(svg, encoding="utf-8")
 
-    print(
-        f"Generated pet-dark.svg and pet-light.svg in {out_dir} "
-        f"(source={stats['source']}, week={stats['week_contribs']}, "
-        f"streak={stats['streak_days']}, age={stats['age_days']})"
-    )
+    print(f"Generated pet-dark.svg and pet-light.svg in {out_dir}: {stats}")
 
 
 if __name__ == "__main__":
