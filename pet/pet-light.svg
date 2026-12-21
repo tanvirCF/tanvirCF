@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 5 contributions this week and is on a 1 day streak">
-  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 5 contributions this week and is on a 1 day streak</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 6 contributions this week and is on a 2 days streak">
+  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 6 contributions this week and is on a 2 days streak</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#123278"/>
@@ -114,16 +114,6 @@
       85%{opacity:1}
       94%,100%{opacity:0;transform:translate(20px,-40px)}
     }
-    @keyframes moodHappy{
-      0%,76%{opacity:1}
-      77%,93%{opacity:0}
-      94%,100%{opacity:1}
-    }
-    @keyframes moodSleepy{
-      0%,76%{opacity:0}
-      77%,93%{opacity:1}
-      94%,100%{opacity:0}
-    }
     @keyframes meterPop{
       0%,22%{opacity:0}
       25%,75%{opacity:1}
@@ -148,12 +138,10 @@
     .bubbleRole{animation:bubbleRole 12s ease-out infinite}
     .zzz1{animation:zzz1 12s ease-out infinite}
     .zzz2{animation:zzz2 12s ease-out infinite}
-    .moodHappy{animation:moodHappy 12s step-end infinite}
-    .moodSleepy{animation:moodSleepy 12s step-end infinite}
 
     @media (prefers-reduced-motion:reduce){
       *{animation:none!important}
-      .eyesHappy,.eyesSleep,.glassesOn,.pawWave,.bubbleHi,.bubbleRole,.zzz1,.zzz2,.heartPop,.commitDrop,.crumbL,.crumbR,.moodSleepy{opacity:0!important}
+      .eyesHappy,.eyesSleep,.glassesOn,.pawWave,.bubbleHi,.bubbleRole,.zzz1,.zzz2,.heartPop,.commitDrop,.crumbL,.crumbR{opacity:0!important}
     }
   </style>
 
@@ -188,7 +176,7 @@
         <g class="eyesHappy" style="opacity:0"><rect x="234" y="188" width="12" height="6" fill="#11192C"/><rect x="228" y="194" width="6" height="6" fill="#11192C"/><rect x="246" y="194" width="6" height="6" fill="#11192C"/><rect x="270" y="188" width="12" height="6" fill="#11192C"/><rect x="264" y="194" width="6" height="6" fill="#11192C"/><rect x="282" y="194" width="6" height="6" fill="#11192C"/></g>
         <g class="eyesSleep" style="opacity:0"><rect x="234" y="194" width="12" height="6" fill="#11192C"/><rect x="270" y="194" width="12" height="6" fill="#11192C"/></g>
         <rect x="252" y="200" width="12" height="6" fill="#EA7B95"/><rect x="246" y="206" width="6" height="3" fill="#11192C"/><rect x="252" y="209" width="12" height="3" fill="#11192C"/><rect x="264" y="206" width="6" height="3" fill="#11192C"/>
-        <g class="glassesOn" style="opacity:0"><rect x="216" y="188" width="12" height="6" fill="#0D1526"/><rect x="288" y="188" width="12" height="6" fill="#0D1526"/><rect x="228" y="188" width="24" height="12" fill="#0D1526"/><rect x="264" y="188" width="24" height="12" fill="#0D1526"/><rect x="252" y="188" width="12" height="6" fill="#0D1526"/><rect x="228" y="188" width="6" height="6" fill="#6D9EF2"/><rect x="234" y="194" width="6" height="3" fill="#9FC3FF"/><rect x="264" y="188" width="6" height="6" fill="#6D9EF2"/><rect x="270" y="194" width="6" height="3" fill="#9FC3FF"/></g>
+        <g class="glassesOn" style="opacity:0"><rect x="216" y="188" width="12" height="6" fill="#0D1526"/><rect x="288" y="188" width="12" height="6" fill="#0D1526"/><rect x="228" y="188" width="24" height="12" fill="#0D1526"/><rect x="264" y="188" width="24" height="12" fill="#0D1526"/><rect x="252" y="188" width="12" height="6" fill="#0D1526"/><rect x="228" y="188" width="6" height="6" fill="#6D9EF2"/><rect x="264" y="188" width="6" height="6" fill="#6D9EF2"/><rect x="234" y="194" width="6" height="3" fill="#9FC3FF"/><rect x="270" y="194" width="6" height="3" fill="#9FC3FF"/></g>
         <g class="pawWave" style="opacity:0"><rect x="204" y="212" width="12" height="18" fill="#11192C"/><rect x="206" y="214" width="8" height="14" fill="#FAF6F0"/><rect x="207" y="218" width="4" height="4" fill="#F6A5B7"/></g>
       </g>
     </g>
@@ -218,14 +206,13 @@
 
   <!-- Right stats panel -->
   <text class="k" x="532" y="92">MOOD</text>
-  <text class="v moodHappy" x="656" y="92">happy</text>
-  <text class="v moodSleepy" x="656" y="92" style="opacity:0">cozy</text>
+  <text class="v" x="656" y="92">happy</text>
 
   <text class="k" x="532" y="120">FED THIS WEEK</text>
-  <text class="v" x="656" y="120">5 contributions</text>
+  <text class="v" x="656" y="120">6 contributions</text>
 
   <text class="k" x="532" y="148">STREAK</text>
-  <text class="v" x="656" y="148">1 day</text>
+  <text class="v" x="656" y="148">2 days</text>
 
   <text class="k" x="532" y="176">AGE</text>
   <text class="v" x="656" y="176">1436 days</text>
