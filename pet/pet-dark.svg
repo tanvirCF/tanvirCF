@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 13 contributions this week and is on a 4 days streak">
-  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 13 contributions this week and is on a 4 days streak</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="330" viewBox="0 0 830 330" role="img" aria-label="a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 13 contributions this week and is on a 0 days streak">
+  <title>a tiny pixel cat that eats my commits. it hops up, says hi, i&#x27;m tanvir, then puts on its sunglasses for cse student at aiub. it ate 13 contributions this week and is on a 0 days streak</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#091746"/>
@@ -212,10 +212,10 @@
   <text class="v" x="656" y="120">13 contributions</text>
 
   <text class="k" x="532" y="148">STREAK</text>
-  <text class="v" x="656" y="148">4 days</text>
+  <text class="v" x="656" y="148">0 days</text>
 
   <text class="k" x="532" y="176">AGE</text>
-  <text class="v" x="656" y="176">1439 days</text>
+  <text class="v" x="656" y="176">1440 days</text>
 
   <text class="k" x="532" y="204">LOVE</text>
   <g shape-rendering="crispEdges"><rect x="656.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="656" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="671.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="671" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="686.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="686" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="701.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="701" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="716.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="716" y="194" width="12" height="12" fill="#6D9EF2"/><rect x="731.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="731" y="194" width="12" height="12" fill="#6D9EF2" style="opacity:0;animation:meterPop 12s linear infinite"/><rect x="746.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="761.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="776.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/><rect x="791.5" y="194.5" width="11" height="11" fill="none" stroke="#2C3D5E"/></g>
